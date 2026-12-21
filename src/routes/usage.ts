@@ -3,7 +3,7 @@ import { requireAuth } from "../plugins/auth-guard.ts";
 import prisma from "../db/client.ts";
 import { getAlertStatus } from "../pipeline/budget-alerts.ts";
 import { fetchAndCachePricing } from "../pipeline/pricing-fetcher.ts";
-import { env } from "../env.ts";
+import { isProductionEnv } from "../env.ts";
 import type { Prisma } from "@prisma/client";
 
 type UsageRouteDeps = {
@@ -204,7 +204,7 @@ export function createUsageRoute({
     })
 
     .post("/refresh-pricing", async ({ set }) => {
-      if (env.NODE_ENV === "production") {
+      if (isProductionEnv()) {
         set.status = 403;
         return { error: "FORBIDDEN", message: "Pricing refresh is internal-only" };
       }

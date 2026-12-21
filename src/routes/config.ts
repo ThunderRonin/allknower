@@ -5,7 +5,7 @@ import prisma from "../db/client.ts";
 import { invalidateCredentialCache, getAllCodexNotes, deleteNote } from "../etapi/client.ts";
 import { resolveAllCodexCredentials } from "../integrations/allcodex.ts";
 import { getModelChain } from "../pipeline/model-router.ts";
-import { env } from "../env.ts";
+import { env, isProductionEnv } from "../env.ts";
 import { rootLogger } from "../logger.ts";
 
 function isDevBranch(): boolean {
@@ -80,7 +80,7 @@ export function createConfigRoute({
         .post(
             "/config/wipe",
             async ({ set, session }) => {
-                if (env.NODE_ENV === "production" || !isDevBranch()) {
+                if (isProductionEnv() || !isDevBranch()) {
                     set.status = 404;
                     return { error: "Not found" };
                 }
