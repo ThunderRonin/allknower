@@ -29,7 +29,7 @@ import {
     setBunServerProvider,
 } from "./utils/client-ip.ts";
 
-const trustedProxies = parseTrustedProxies(env.TRUSTED_PROXIES);
+const trustedProxies = parseTrustedProxies(env.TRUSTED_PROXIES ?? "");
 
 async function readSignUpEmail(request: Request): Promise<string | null> {
     try {

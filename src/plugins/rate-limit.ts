@@ -3,7 +3,7 @@ import type { Options } from "elysia-rate-limit";
 import { env } from "../env.ts";
 import { parseTrustedProxies, resolveClientIp } from "../utils/client-ip.ts";
 
-const trustedProxies = parseTrustedProxies(env.TRUSTED_PROXIES);
+const trustedProxies = parseTrustedProxies(env.TRUSTED_PROXIES ?? "");
 
 /**
  * Generate a per-client rate-limit key.

@@ -95,6 +95,7 @@ mock.module("../../src/env.ts", () => ({
         RAG_RERANK_ENABLED: "false",
         AI_RATE_LIMIT_MAX: 1000,
         AI_RATE_LIMIT_WINDOW_MS: 60_000,
+        TRUSTED_PROXIES: "",
         OPENROUTER_API_KEY: "test-key",
         OPENROUTER_BASE_URL: "https://openrouter.ai/api/v1",
         RERANK_MODEL: "test/rerank",
