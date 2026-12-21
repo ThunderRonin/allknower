@@ -151,6 +151,8 @@ export const envSchema = z.object({
         .optional()
         .default(60000)
         .pipe(z.number().positive()),
+    /** Comma-separated proxy IPs whose X-Forwarded-For is trusted (loopback is always trusted). */
+    TRUSTED_PROXIES: z.string().default(""),
 
     // VAPID keys for web push notifications
     VAPID_PUBLIC_KEY: z.string().default(""),

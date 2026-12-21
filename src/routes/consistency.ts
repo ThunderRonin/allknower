@@ -1,5 +1,5 @@
 import Elysia, { t } from "elysia";
-import { rateLimit } from "elysia-rate-limit";
+import { createRateLimit } from "../plugins/rate-limit.ts";
 import { getAllCodexNotes, getNoteContent } from "../etapi/client.ts";
 import { callLLM } from "../pipeline/prompt.ts";
 import { queryLore } from "../rag/lancedb.ts";
@@ -156,7 +156,7 @@ export function createConsistencyRoute({
     return new Elysia({ prefix: "/consistency" })
         .use(requireAuthImpl)
         .use(
-        rateLimit({
+        createRateLimit({
             scoping: "scoped",
             max: env.AI_RATE_LIMIT_MAX,
             duration: env.AI_RATE_LIMIT_WINDOW_MS,

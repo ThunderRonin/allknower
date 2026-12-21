@@ -4,6 +4,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "../db/client.ts";
 import { env } from "../env.ts";
 import { buildTrustedOrigins } from "./trusted-origins.ts";
+import { CLIENT_IP_HEADER } from "../utils/client-ip.ts";
 
 /**
  * better-auth instance for AllKnower.
@@ -32,6 +33,19 @@ export const auth = betterAuth({
         env.BETTER_AUTH_URL,
         env.ALLCODEX_URL,
     ]),
+    advanced: {
+        ipAddress: {
+            // Set per request by handleAuthRequest from the Bun socket/XFF resolver;
+            // client-supplied values are overwritten so they cannot spoof rate limits.
+            ipAddressHeaders: [CLIENT_IP_HEADER],
+        },
+    },
+    rateLimit: {
+        // Explicit rather than better-auth's build-time NODE_ENV detection:
+        // `bun build` inlines process.env.NODE_ENV as "development", which
+        // otherwise silently disables rate limiting in the production bundle.
+        enabled: env.NODE_ENV === "production",
+    },
     plugins: [
         bearer(), // enables Authorization: Bearer <token> for programmatic clients
     ],

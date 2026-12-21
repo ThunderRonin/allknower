@@ -1,5 +1,5 @@
 import Elysia, { t } from "elysia";
-import { rateLimit } from "elysia-rate-limit";
+import { createRateLimit } from "../plugins/rate-limit.ts";
 import { queryLore } from "../rag/lancedb.ts";
 import { getAllCodexNotes, type EtapiCredentials } from "../etapi/client.ts";
 import { callLLM } from "../pipeline/prompt.ts";
@@ -99,7 +99,7 @@ async function runGapDetect(credentials: EtapiCredentials, userId?: string) {
 export const suggestRoute = new Elysia({ prefix: "/suggest" })
     .use(requireAuth)
     .use(
-        rateLimit({
+        createRateLimit({
             scoping: "scoped",
             max: env.AI_RATE_LIMIT_MAX,
             duration: env.AI_RATE_LIMIT_WINDOW_MS,

@@ -1,5 +1,5 @@
 import Elysia, { t } from "elysia";
-import { rateLimit } from "elysia-rate-limit";
+import { createRateLimit } from "../plugins/rate-limit.ts";
 import { background } from "elysia-background";
 import { runBrainDump, runBrainDumpStream, commitReviewedEntities } from "../pipeline/brain-dump.ts";
 import { firePushNotifications } from "../pipeline/push-notify.ts";
@@ -37,7 +37,7 @@ export function createBrainDumpRoute({
     .use(requireAuthImpl)
     .use(background())
     .use(
-        rateLimit({
+        createRateLimit({
             scoping: "scoped",
             max: rateLimitEnv.BRAIN_DUMP_RATE_LIMIT_MAX,
             duration: rateLimitEnv.BRAIN_DUMP_RATE_LIMIT_WINDOW_MS,

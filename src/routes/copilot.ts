@@ -1,5 +1,5 @@
 import Elysia, { t } from "elysia";
-import { rateLimit } from "elysia-rate-limit";
+import { createRateLimit } from "../plugins/rate-limit.ts";
 import { requireAuth } from "../plugins/auth-guard.ts";
 import { env } from "../env.ts";
 import { ArticleCopilotRequestSchema, ArticleCopilotResponseSchema } from "../types/copilot.ts";
@@ -209,7 +209,7 @@ export function createCopilotRoute({
     return new Elysia({ prefix: "/copilot" })
         .use(requireAuthImpl)
         .use(
-        rateLimit({
+        createRateLimit({
             scoping: "scoped",
             max: env.AI_RATE_LIMIT_MAX,
             duration: env.AI_RATE_LIMIT_WINDOW_MS,

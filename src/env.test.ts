@@ -101,6 +101,12 @@ describe("envSchema", () => {
         if (result.success) expect(result.data.LANCEDB_PATH).toBe("./data/lancedb");
     });
 
+    it("defaults TRUSTED_PROXIES to empty string", () => {
+        const result = envSchema.safeParse({ ...VALID_MINIMAL });
+        expect(result.success).toBe(true);
+        if (result.success) expect(result.data.TRUSTED_PROXIES).toBe("");
+    });
+
     it("defaults EMBEDDING_DIMENSIONS to 4096 as number", () => {
         const result = envSchema.safeParse({ ...VALID_MINIMAL });
         expect(result.success).toBe(true);

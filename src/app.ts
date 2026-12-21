@@ -22,6 +22,14 @@ import { ensureOwnerUserId, isOwnerUserId } from "./auth/owner.ts";
 import { hasBootstrapSecret, isEmailSignUpRequest } from "./auth/sign-up-gate.ts";
 import { env } from "./env.ts";
 import prisma from "./db/client.ts";
+import {
+    parseTrustedProxies,
+    resolveClientIp,
+    sanitizeClientIpHeader,
+    setBunServerProvider,
+} from "./utils/client-ip.ts";
+
+const trustedProxies = parseTrustedProxies(env.TRUSTED_PROXIES);
 
 async function readSignUpEmail(request: Request): Promise<string | null> {
     try {
@@ -52,6 +60,8 @@ async function ensureBootstrapOwner(email: string) {
 }
 
 async function handleAuthRequest(request: Request): Promise<Response> {
+    sanitizeClientIpHeader(request, resolveClientIp(request, trustedProxies));
+
     const isEmailSignUp = isEmailSignUpRequest(request);
     if (isEmailSignUp && !hasBootstrapSecret(request, env.PORTAL_INTERNAL_SECRET)) {
         return Response.json(
@@ -156,5 +166,8 @@ export const app = new Elysia()
         docs: "/reference",
         health: "/health",
     }));
+
+// Resolve the root Bun server lazily: it is only available after app.listen().
+setBunServerProvider(() => app.server ?? undefined);
 
 export type App = typeof app;
