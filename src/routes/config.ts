@@ -80,7 +80,7 @@ export function createConfigRoute({
         .post(
             "/config/wipe",
             async ({ set, session }) => {
-                if (process.env.NODE_ENV === "production" || !isDevBranch()) {
+                if (env.NODE_ENV === "production" || !isDevBranch()) {
                     set.status = 404;
                     return { error: "Not found" };
                 }

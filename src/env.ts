@@ -20,9 +20,7 @@ export const envSchema = z.object({
     // better-auth
     BETTER_AUTH_SECRET: z.string().min(16),
     BETTER_AUTH_URL: z.string().default("http://localhost:3001"),
-    PORTAL_INTERNAL_SECRET: z.string().default(
-        process.env.NODE_ENV === "production" ? "" : "dev-portal-secret-32chars!!!"
-    ),
+    PORTAL_INTERNAL_SECRET: z.string().default(""),
     INTEGRATION_CREDENTIALS_KEY: z.string().default(""),
 
     // OpenRouter
@@ -203,7 +201,11 @@ export function parseEnv(): Env {
         console.error("❌ Invalid environment variables:", JSON.stringify(result.error.format(), null, 2));
         process.exit(1);
     }
-    return result.data;
+    const data = result.data;
+    if (data.NODE_ENV !== "production" && data.PORTAL_INTERNAL_SECRET === "") {
+        data.PORTAL_INTERNAL_SECRET = "dev-portal-secret-32chars!!!";
+    }
+    return data;
 }
 
 export const env = parseEnv();
