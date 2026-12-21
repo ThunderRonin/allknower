@@ -16,6 +16,25 @@ describe("envSchema", () => {
         expect(result.success).toBe(true);
     });
 
+    it("defaults ALLCODEX_ETAPI_TOKEN to empty string when absent", () => {
+        const result = envSchema.safeParse({
+            DATABASE_URL: "postgresql://test:test@localhost/test",
+            BETTER_AUTH_SECRET: "a".repeat(16),
+            OPENROUTER_API_KEY: "sk-test",
+        });
+        expect(result.success).toBe(true);
+        if (result.success) expect(result.data.ALLCODEX_ETAPI_TOKEN).toBe("");
+    });
+
+    it("parses valid minimal env without ALLCODEX_ETAPI_TOKEN", () => {
+        const result = envSchema.safeParse({
+            DATABASE_URL: "postgresql://test:test@localhost/test",
+            BETTER_AUTH_SECRET: "a".repeat(16),
+            OPENROUTER_API_KEY: "sk-test",
+        });
+        expect(result.success).toBe(true);
+    });
+
     it('coerces PORT string "3001" to number 3001', () => {
         const result = envSchema.safeParse({ ...VALID_MINIMAL, PORT: "3001" });
         expect(result.success).toBe(true);

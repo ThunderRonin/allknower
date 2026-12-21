@@ -126,7 +126,7 @@ export const envSchema = z.object({
 
     // AllCodex ETAPI
     ALLCODEX_URL: z.string().default("http://localhost:8080"),
-    ALLCODEX_ETAPI_TOKEN: z.string().min(1),
+    ALLCODEX_ETAPI_TOKEN: z.string().default(""),
     ALLCODEX_PASSWORD: z.string().default(""),
 
     // Rate limiting
