@@ -3,6 +3,7 @@ import { bearer } from "better-auth/plugins";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "../db/client.ts";
 import { env } from "../env.ts";
+import { buildTrustedOrigins } from "./trusted-origins.ts";
 
 /**
  * better-auth instance for AllKnower.
@@ -27,10 +28,10 @@ export const auth = betterAuth({
             maxAge: 5 * 60, // 5 min client-side cache
         },
     },
-    trustedOrigins: [
+    trustedOrigins: buildTrustedOrigins([
         env.BETTER_AUTH_URL,
         env.ALLCODEX_URL,
-    ],
+    ]),
     plugins: [
         bearer(), // enables Authorization: Bearer <token> for programmatic clients
     ],
