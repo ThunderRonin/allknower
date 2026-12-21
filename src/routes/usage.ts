@@ -3,7 +3,7 @@ import { requireAuth } from "../plugins/auth-guard.ts";
 import prisma from "../db/client.ts";
 import { getAlertStatus } from "../pipeline/budget-alerts.ts";
 import { fetchAndCachePricing } from "../pipeline/pricing-fetcher.ts";
-import { isProductionEnv } from "../env.ts";
+import { isProductionEnv } from "../utils/runtime-env.ts";
 import type { Prisma } from "@prisma/client";
 
 type UsageRouteDeps = {

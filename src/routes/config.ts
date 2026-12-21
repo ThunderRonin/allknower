@@ -5,7 +5,8 @@ import prisma from "../db/client.ts";
 import { invalidateCredentialCache, getAllCodexNotes, deleteNote } from "../etapi/client.ts";
 import { resolveAllCodexCredentials } from "../integrations/allcodex.ts";
 import { getModelChain } from "../pipeline/model-router.ts";
-import { env, isProductionEnv } from "../env.ts";
+import { env } from "../env.ts";
+import { isProductionEnv } from "../utils/runtime-env.ts";
 import { rootLogger } from "../logger.ts";
 
 function isDevBranch(): boolean {
